@@ -5,6 +5,10 @@
 **Planned duration:** 3 hours  
 **Tech stack:** Streamlit, Groq API, Pandas
 
+
+[a9e6b81a-627b-4791-ba5f-fcb441e978ab (1).webm](https://github.com/user-attachments/assets/5b380c40-0a1f-4623-9567-b12921127ed6)
+
+
 ## 1. Project Goal and Requirements Checklist
 
 A Generative AI application that categorises personal expenses and gives practical budgeting advice. Users upload one month of expenses, see where the money went, and receive AI suggestions to stay within budget.
