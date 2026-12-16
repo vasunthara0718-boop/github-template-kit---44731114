@@ -1,0 +1,63 @@
+date,description,amount,payment_mode,category
+2026-11-01,Rent - November,12000,UPI,Bills
+2026-11-01,Swiggy order biryani,420,UPI,Food
+2026-11-02,Uber ride to office,230,UPI,
+2026-11-02,Airtel postpaid bill,599,UPI,Bills
+2026-11-02,Zomato dinner,510,Card,Food
+2026-11-03,BigBasket groceries,1850,UPI,Food
+2026-11-03,Metro card recharge,500,Card,Travel
+2026-11-04,Amazon - phone case,799,Card,Shopping
+2026-11-04,Starbucks coffee,380,Card,
+2026-11-05,Electricity bill TNEB,1450,UPI,Bills
+2026-11-05,Apollo Pharmacy medicines,640,Cash,Health
+2026-11-06,Netflix subscription,649,Card,
+2026-11-06,Swiggy Instamart,720,UPI,
+2026-11-07,Ola auto,160,UPI,Travel
+2026-11-07,Cinema tickets PVR,700,Card,
+2026-11-08,Myntra - kurta,1899,Card,Shopping
+2026-11-08,Tea stall,40,Cash,Food
+2026-11-09,Petrol HP pump,1200,Card,Travel
+2026-11-09,Zomato lunch,340,UPI,Food
+2026-11-10,Doctor consultation fee,800,UPI,Health
+2026-11-10,Flipkart - headphones,2499,Card,Shopping
+2026-11-11,Swiggy order pizza,590,UPI,Food
+2026-11-11,Broadband bill ACT,1049,UPI,Bills
+2026-11-12,Uber ride airport,780,Card,
+2026-11-12,Amazon Fresh groceries,1320,Card,
+2026-11-13,Barber shop,250,Cash,
+2026-11-13,Zomato order,460,UPI,Food
+2026-11-14,Decathlon sports shoes,3299,Card,Shopping
+2026-11-14,Medplus pharmacy,320,UPI,Health
+2026-11-15,Weekend trip train tickets IRCTC,1450,UPI,Travel
+2026-11-15,Hotel stay Pondicherry,3200,Card,
+2026-11-16,Restaurant dinner Pondicherry,1480,Card,Food
+2026-11-16,Auto rickshaw,120,Cash,Travel
+2026-11-17,Swiggy order dosa,210,UPI,Food
+2026-11-17,Apollo Pharmacy and snacks,455,Cash,
+2026-11-18,Spotify premium,119,Card,
+2026-11-18,Ajio - jeans,1599,Card,Shopping
+2026-11-19,Zomato order,380,UPI,Food
+2026-11-19,Sent to friend rahul.k@okaxis,1500,UPI,
+2026-11-20,Gym membership,1500,UPI,Health
+2026-11-20,Rapido bike taxi,95,UPI,Travel
+2026-11-21,Swiggy order,540,UPI,Food
+2026-11-21,Water can delivery,60,Cash,Bills
+2026-11-22,Zepto vegetables,430,UPI,
+2026-11-22,Book purchase Amazon,450,Card,Shopping
+2026-11-23,Cafe Coffee Day,290,Card,Food
+2026-11-23,Dental checkup,1200,Card,Health
+2026-11-24,Uber ride,310,UPI,Travel
+2026-11-24,Myntra refund - returned shoes,-1299,UPI,
+2026-11-25,Swiggy order,480,UPI,Food
+2026-11-25,Gas cylinder booking,950,UPI,Bills
+2026-11-26,Flipkart - kitchen mixer,3499,Card,Shopping
+2026-11-26,Mobile recharge Jio,299,UPI,
+2026-11-27,Zomato order,520,UPI,Food
+2026-11-27,Charity donation,500,UPI,
+2026-11-28,Petrol Indian Oil,1000,Card,
+2026-11-28,Movie snacks,350,Cash,
+2026-11-29,BigBasket groceries,1560,UPI,Food
+2026-11-29,Laundry service,400,Cash,
+2026-11-30,Swiggy order,430,UPI,Food
+2026-11-30,Pharmacy - vitamin tablets,380,UPI,
+2026-11-30,Lunch with colleagues,650,Cash,
