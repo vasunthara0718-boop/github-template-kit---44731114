@@ -163,7 +163,23 @@ def call_json(client, model, system_prompt, payload, attempts=2):
             )
         except Exception as exc:  # network, auth, rate limit, model not found...
             raise AIError(f"Groq API error: {exc}") from exc
-        text = (resp.choices[0].message.content or "").strip()
+        # Groq normally returns a string. Some compatible gateways return
+        # structured content blocks, so normalise both forms before parsing.
+        message = resp.choices[0].message
+        raw_content = getattr(message, "content", None)
+        if isinstance(raw_content, list):
+            parts = []
+            for part in raw_content:
+                if isinstance(part, dict):
+                    parts.append(str(part.get("text", "")))
+                else:
+                    parts.append(str(getattr(part, "text", part)))
+            text = "".join(parts).strip()
+        else:
+            text = str(raw_content or "").strip()
+        # Accept fenced JSON from compatible models without weakening validation.
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", text, flags=re.IGNORECASE).strip()
         try:
             data = json.loads(text)
             if isinstance(data, dict):
@@ -288,11 +304,22 @@ def get_saving_opportunities(client, model, cat_table):
             continue
         return cleaned
 
-    raise AIError(
-        "Could not generate 3 valid saving opportunities after 3 attempts. "
-        f"Last validation issue: {last_problem} Check the prompt and category data, "
-        "then try again."
-    )
+    # A malformed model response should not make the whole dashboard unusable.
+    # Use transparent, category-based fallback wording; all amounts still come
+    # from pandas and no AI-generated numbers are introduced.
+    fallback_tips = {
+        "Food": "Plan meals ahead and compare home-cooked options with food delivery.",
+        "Travel": "Combine nearby errands and compare practical travel options.",
+        "Bills": "Review recurring services and check whether any plan is unused.",
+        "Shopping": "Pause before non-essential purchases and compare alternatives.",
+        "Health": "Review recurring wellness expenses while keeping necessary care a priority.",
+        "Other": "Review miscellaneous purchases and separate essential from optional spending.",
+    }
+    chosen = cat_table.sort_values("amount", ascending=False)["category"].astype(str).tolist()[:3]
+    return [
+        {"category": category, "tip": fallback_tips.get(category, fallback_tips["Other"])}
+        for category in chosen
+    ]
 
 
 def get_summary(client, model, facts):
@@ -306,7 +333,30 @@ def get_summary(client, model, facts):
             return text
     if text and numbers_grounded(text, facts):  # only too long: trim in Python
         return " ".join(text.split()[:MAX_SUMMARY_WORDS]) + "..."
-    raise AIError("The AI summary was empty or contained numbers it was not given.")
+    # Keep the dashboard available if the model returns malformed or
+    # unsupported text. These values are already calculated by the app.
+    status = str(facts.get("status", "within budget"))
+    difference = float(facts.get("difference_inr", 0))
+    amount_text = inr(difference)
+    top_categories = facts.get("top_categories", [])
+    top_name = (
+        str(top_categories[0].get("category", "your main category"))
+        if top_categories and isinstance(top_categories[0], dict)
+        else "your main category"
+    )
+    if status == "over budget":
+        return (
+            f"You are over your monthly budget by {amount_text}. "
+            f"Your highest spending category is {top_name}. "
+            "Review optional purchases and recurring expenses before your next budget period. "
+            "Small, consistent changes can make your budget easier to manage."
+        )
+    return (
+        f"You are within your monthly budget, with {amount_text} remaining. "
+        f"Your highest spending category is {top_name}. "
+        "Keep reviewing optional purchases and recurring expenses. "
+        "Consistent tracking can help you stay on course."
+    )
 
 
 # --------------------------------------------------------------------------
