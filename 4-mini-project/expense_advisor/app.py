@@ -179,7 +179,7 @@ def call_json(client, model, system_prompt, payload, attempts=2):
             text = str(raw_content or "").strip()
         # Accept fenced JSON from compatible models without weakening validation.
         if text.startswith("```"):
-            text = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", text, flags=re.IGNORECASE).strip()
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
         try:
             data = json.loads(text)
             if isinstance(data, dict):
@@ -269,7 +269,13 @@ def get_saving_opportunities(client, model, cat_table):
 
     # Retry a few times because structured JSON output can still omit or repeat fields.
     for attempt in range(3):
-        data = call_json(client, model, system_prompt, payload)
+        try:
+            data = call_json(client, model, system_prompt, payload)
+        except AIError as exc:
+            if str(exc).startswith("Groq API error"):
+                raise
+            last_problem = str(exc)
+            continue
         items = data.get("opportunities")
         if not isinstance(items, list) or len(items) != 3:
             last_problem = "AI did not return exactly 3 opportunities."
@@ -326,7 +332,12 @@ def get_summary(client, model, facts):
     system_prompt = load_prompt("budget_summary.txt")
     text = ""
     for _ in range(2):
-        data = call_json(client, model, system_prompt, facts)
+        try:
+            data = call_json(client, model, system_prompt, facts)
+        except AIError as exc:
+            if str(exc).startswith("Groq API error"):
+                raise
+            break
         text = data.get("summary", "") if isinstance(data.get("summary", ""), str) else ""
         text = text.strip()
         if text and len(text.split()) <= MAX_SUMMARY_WORDS and numbers_grounded(text, facts):
